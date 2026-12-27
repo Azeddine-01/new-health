@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="new Health">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>new Health</title>
+<style>
+:root{--bg:#090b0d;--panel:#14181b;--panel2:#1d2326;--green:#a5ff35;--red:#ef2638;--muted:#9ca6a7;--white:#f7faf8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{padding:calc(18px + env(safe-area-inset-top)) 20px 12px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:12px;letter-spacing:3px;font-weight:900;color:var(--green)}h1{font-size:29px;margin:5px 0 0}h2{font-size:20px;margin:22px 0 12px}.sub{color:var(--muted);font-size:13px}
+.logo{width:48px;height:48px;border-radius:16px;object-fit:cover;border:1px solid #ef263877}
+main{padding:0 16px}.hero{border-radius:25px;padding:22px;min-height:178px;background:radial-gradient(circle at 90% 10%,#8de52c33,transparent 38%),linear-gradient(135deg,#202a1a,#111619 65%,#1a0d11);border:1px solid #ffffff12}
+.eyebrow{color:var(--green);font-size:10px;letter-spacing:2px;font-weight:900}.hero h2{font-size:34px;line-height:1.05;margin:12px 0}.hero p{font-size:12px;color:#c2ceca}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.card{background:var(--panel);border:1px solid #ffffff0c;border-radius:19px;padding:14px;margin:10px 0}.metric b{display:block;font-size:23px;margin:8px 0 3px}.metric span{font-size:11px;color:var(--muted)}.green{color:var(--green)}.red{color:var(--red)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:0;background:var(--green);color:#081006;font-weight:900;padding:12px 16px;border-radius:14px;font-size:13px}.btn.secondary{background:var(--panel2);color:var(--white);border:1px solid #ffffff16}.btn.danger{background:var(--red);color:white}
+.progress{height:8px;background:#303739;border-radius:9px;overflow:hidden;margin-top:12px}.progress i{display:block;height:100%;background:var(--green);border-radius:9px}
+input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff20;background:#0e1214;color:white;margin:6px 0 12px;font-size:15px}
+label{font-size:12px;color:var(--muted)}.tabbar{position:fixed;bottom:0;left:0;right:0;padding:9px 7px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;background:#101416f2;border-top:1px solid #ffffff13;backdrop-filter:blur(20px)}
+.tab{background:none;border:0;color:#8d9897;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:54px}.tab strong{font-size:19px}.tab.active{color:var(--green)}
+.daygrid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.day{aspect-ratio:1;border:0;border-radius:11px;background:var(--panel2);color:#dbe3df;font-weight:800}.day.done{background:var(--green);color:#081006}
+.food{display:flex;justify-content:space-between;gap:8px;align-items:center}.food small{display:block;color:var(--muted);margin-top:4px}
+.hidden{display:none!important}.notice{font-size:11px;color:var(--muted);line-height:1.5}
+</style>
+</head>
+<body>
+<header><div><div class="brand">NEW HEALTH</div><h1 id="greeting">Salut, Athlète</h1></div><img class="logo" src="icon.png" alt="Logo new Health"></header>
+<main>
+<section id="home">
+<div class="hero"><div class="eyebrow">MODE LÉGENDAIRE</div><h2>Dépasse tes<br>limites.</h2><p>Chaque jour construit ta nouvelle version.</p></div>
+<h2>Ta journée</h2>
+<div class="grid">
+<div class="card metric"><span>🔥 Calories</span><b id="homeCal">0</b><span>kcal</span></div>
+<div class="card metric"><span>⚡ Protéines</span><b id="homeProtein">0</b><span>grammes</span></div>
+<div class="card metric"><span>🏋️ Séances</span><b id="homeWorkouts">0</b><span>terminées</span></div>
+</div>
+<div class="card"><div class="row"><div><b>Hydratation</b><p class="sub" id="waterLabel">0 / 8 verres</p></div><button class="btn" onclick="addWater()">+ Verre</button></div><div class="progress"><i id="waterBar" style="width:0%"></i></div></div>
+<div class="card"><div class="row"><div><div class="eyebrow">DÉFI 66 JOURS</div><h2 style="margin:7px 0" id="challengeLabel">0 / 66 jours</h2><span class="sub">Ta progression personnelle</span></div><button class="btn secondary" onclick="showTab('challenge')">Voir</button></div><div class="progress"><i id="challengeBar" style="width:0%"></i></div></div>
+<div class="card"><b>✦ Coach new Health</b><p class="sub">Reste régulier. Une petite action aujourd'hui compte. Écoute ton corps et progresse à ton rythme.</p></div>
+</section>
+
+<section id="training" class="hidden">
+<div class="eyebrow">CONSTRUIS TA FORCE</div><h1>Entraînement</h1><p class="sub">Choisis ta séance et donne le meilleur.</p>
+<div class="card"><div class="eyebrow">CETTE SEMAINE</div><h2 id="workoutCount">0 séances terminées</h2><p class="sub">La constance fait la différence.</p></div>
+<div id="workoutList"></div>
+</section>
+
+<section id="nutrition" class="hidden">
+<div class="eyebrow">ALIMENTE TES OBJECTIFS</div><h1>Nutrition</h1><p class="sub">Un suivi simple, sans culpabilité.</p>
+<div class="card"><div class="row"><div><div class="eyebrow">ÉNERGIE CONSOMMÉE</div><h1 id="calories">0</h1><span class="sub">kcal enregistrées</span></div><div class="green" style="font-size:30px">◉</div></div><div class="progress"><i id="calBar" style="width:0%"></i></div></div>
+<div class="grid"><div class="card metric"><span>Protéines</span><b id="protein">0g</b></div><div class="card metric"><span>Glucides</span><b id="carbs">0g</b></div><div class="card metric"><span>Lipides</span><b id="fat">0g</b></div></div>
+<div class="row"><h2>Journal alimentaire</h2><button class="btn" onclick="document.getElementById('foodForm').classList.toggle('hidden')">+ Ajouter</button></div>
+<div id="foodForm" class="card hidden"><label>Nom du repas</label><input id="foodName" placeholder="Ex. Déjeuner"><label>Calories</label><input id="foodCalories" type="number" placeholder="350"><div class="grid"><div><label>Protéines (g)</label><input id="foodProtein" type="number" placeholder="25"></div><div><label>Glucides (g)</label><input id="foodCarbs" type="number" placeholder="35"></div><div><label>Lipides (g)</label><input id="foodFat" type="number" placeholder="10"></div></div><button class="btn" onclick="addFood()">Enregistrer le repas</button></div>
+<div id="foodList"></div>
+</section>
+
+<section id="challenge" class="hidden">
+<div class="eyebrow">66 JOURS POUR CHANGER</div><h1>Le défi</h1><p class="sub">Coche chaque journée lorsque tu as tenu tes engagements.</p>
+<div class="card"><h2 id="challengeCount">0 / 66 jours</h2><div class="progress"><i id="challengeBar2" style="width:0%"></i></div></div>
+<h2>Ton calendrier</h2><div class="daygrid" id="days"></div><p class="notice">Vise la régularité, pas la perfection. Adapte le défi à ta santé et à tes capacités.</p>
+</section>
+
+<section id="profile" class="hidden">
+<div class="eyebrow">TON ESPACE PERSONNEL</div><h1>Profil</h1>
+<div class="card"><label>Ton prénom</label><input id="nameInput" placeholder="Athlète"><label>Ton objectif</label><input id="goalInput" placeholder="Être en meilleure forme"><button class="btn" onclick="saveProfile()">Enregistrer</button></div>
+<div class="card"><b>🔒 Tes données</b><p class="sub">Cette version conserve tes informations dans le stockage de ton iPhone. Aucun compte ni abonnement requis.</p></div>
+<div class="card"><b>Exporter mes données</b><p class="sub">Télécharge une sauvegarde de tes repas, séances et jours validés.</p><button class="btn secondary" onclick="exportData()">Exporter mes données</button></div>
+<div class="card"><b>Réinitialiser</b><p class="notice">Cette action efface les données enregistrées sur cet appareil.</p><button class="btn danger" onclick="resetData()">Effacer mes données</button></div>
+</section>
+</main>
+<nav class="tabbar">
+<button class="tab active" data-tab="home" onclick="showTab('home')"><strong>⌂</strong>Accueil</button>
+<button class="tab" data-tab="training" onclick="showTab('training')"><strong>✦</strong>Sport</button>
+<button class="tab" data-tab="nutrition" onclick="showTab('nutrition')"><strong>◉</strong>Nutrition</button>
+<button class="tab" data-tab="challenge" onclick="showTab('challenge')"><strong>🔥</strong>66 jours</button>
+<button class="tab" data-tab="profile" onclick="showTab('profile')"><strong>♙</strong>Profil</button>
+</nav>
+<script>
+const KEY='newHealth.personal.v1';
+const defaults={name:'Athlète',goal:'Construire une meilleure version de moi',days:[],foods:[],workouts:0,water:0};
+let state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+const workouts=[['Puissance complète','Corps entier · Force','35 min','INTERMÉDIAIRE','🏋️'],['Cardio explosif','Endurance · HIIT','22 min','TOUS NIVEAUX','🏃'],['Mobilité & récupération','Souplesse · Mobilité','15 min','DÉBUTANT','🧘']];
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function showTab(id){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));window.scrollTo(0,0);render()}
+function totals(){return state.foods.reduce((a,f)=>({cal:a.cal+f.cal,pro:a.pro+f.pro,carb:a.carb+f.carb,fat:a.fat+f.fat}),{cal:0,pro:0,carb:0,fat:0})}
+function addWater(){state.water=(state.water+1)%9;save()}
+function addFood(){let name=document.getElementById('foodName').value.trim()||'Repas';let cal=Number(document.getElementById('foodCalories').value);if(!Number.isFinite(cal)||cal<0){alert('Entre un nombre de calories valide.');return}state.foods.push({name,cal,pro:Number(foodProtein.value)||0,carb:Number(foodCarbs.value)||0,fat:Number(foodFat.value)||0});foodForm.classList.add('hidden');save()}
+function saveProfile(){state.name=nameInput.value.trim()||'Athlète';state.goal=goalInput.value.trim()||defaults.goal;save();alert('Profil enregistré.')}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='new-health-sauvegarde.json';a.click();URL.revokeObjectURL(a.href)}
+function resetData(){if(confirm('Effacer toutes les données locales de new Health ?')){state={...defaults};save()}}
+function render(){
+let t=totals();greeting.textContent='Salut, '+state.name;homeCal.textContent=t.cal;homeProtein.textContent=Math.round(t.pro);homeWorkouts.textContent=state.workouts;
+waterLabel.textContent=state.water+' / 8 verres';waterBar.style.width=(state.water/8*100)+'%';
+challengeLabel.textContent=state.days.length+' / 66 jours';challengeCount.textContent=state.days.length+' / 66 jours';challengeBar.style.width=challengeBar2.style.width=(state.days.length/66*100)+'%';
+calories.textContent=t.cal;protein.textContent=Math.round(t.pro)+'g';carbs.textContent=Math.round(t.carb)+'g';fat.textContent=Math.round(t.fat)+'g';calBar.style.width=Math.min(t.cal/2200*100,100)+'%';
+workoutCount.textContent=state.workouts+' séances terminées';nameInput.value=state.name;goalInput.value=state.goal;
+foodList.innerHTML=state.foods.length?state.foods.map(f=>`<div class="card food"><div><b>${escapeHTML(f.name)}</b><small>P ${f.pro}g · G ${f.carb}g · L ${f.fat}g</small></div><b class="green">${f.cal} kcal</b></div>`).join(''):'<div class="card sub">Aucun repas enregistré. Ajoute ton premier repas.</div>';
+workoutList.innerHTML=workouts.map((w,i)=>`<div class="card"><div class="row"><div><div class="green">${w[4]} ${w[3]}</div><h2 style="margin:8px 0">${w[0]}</h2><div class="sub">${w[1]} · ${w[2]}</div></div><button class="btn" onclick="finishWorkout()">Démarrer</button></div></div>`).join('');
+days.innerHTML=Array.from({length:66},(_,i)=>{let n=i+1,done=state.days.includes(n);return `<button class="day ${done?'done':''}" onclick="toggleDay(${n})">${done?'✓':n}</button>`}).join('');
+}
+function toggleDay(n){state.days=state.days.includes(n)?state.days.filter(x=>x!==n):[...state.days,n];save()}
+function finishWorkout(){if(confirm('Valider cette séance comme terminée ?')){state.workouts++;save();alert('Bravo ! Séance enregistrée.')}}
+function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+render();
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>

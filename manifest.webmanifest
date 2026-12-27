@@ -1,0 +1,15 @@
+{
+  "name": "new Health",
+  "short_name": "new Health",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090b0d",
+  "theme_color": "#090b0d",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
